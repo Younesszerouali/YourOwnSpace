@@ -1,0 +1,109 @@
+/* yourownspace themes. Colours live in the two blocks below; every rule after them uses the variables. */
+
+/* 1. all year: warm ivory, blush, muted rose, plum and warm brown */
+html.yos-theme-romantic{
+ color-scheme:light;
+ --bg:#fbf5ee;--glow-a:#f6dfe0;--glow-b:#f3e7da;--surface:#fffdfa;--surface-2:#f9eee9;--field:#fff;
+ --ink:#4f3a40;--heading:#60344a;--muted:#7f6468;--line:#e8d4cf;--kicker:#8d5f4b;
+ --accent:#a4566a;--on-accent:#fff;--soft:#f4dde1;--soft-ink:#6d3a4e;--mark:#b4607a;
+ --panel:#5a3849;--on-panel:#fff4f1;--panel-muted:#e6c6cb;--panel-line:#79536a;
+ --shadow:0 12px 34px rgba(110,60,75,.10);--lift:0 18px 40px rgba(110,60,75,.16);--nav:rgba(251,245,238,.93);
+ --heart-1:#b4546c;--heart-2:#d58e9d;--heart-3:#e8aab4;
+}
+/* 2. 1 January 2027: deep wine, burgundy, dusky rose and champagne */
+html.yos-theme-newyear{
+ color-scheme:dark;
+ --bg:#220e18;--glow-a:#4a1c31;--glow-b:#341526;--surface:#361827;--surface-2:#442033;--field:#29111e;
+ --ink:#f6e6e3;--heading:#fbe8d4;--muted:#d6b5bb;--line:#6d3c4e;--kicker:#e5c592;
+ --accent:#e5c592;--on-accent:#2c101b;--soft:#57283f;--soft-ink:#ffdbe2;--mark:#e9a0b2;
+ --panel:#180a11;--on-panel:#fbe8d4;--panel-muted:#d0a9b3;--panel-line:#5c3242;
+ --shadow:0 14px 36px rgba(0,0,0,.35),0 0 22px rgba(229,197,146,.07);--lift:0 18px 40px rgba(0,0,0,.4),0 0 26px rgba(229,197,146,.18);--nav:rgba(34,14,24,.92);
+ --heart-1:#f6b9c8;--heart-2:#e0758f;--heart-3:#ead2a0;
+}
+
+/* page and type */
+html[class*="yos-theme-"]{background:var(--bg)}
+html[class*="yos-theme-"] body{background:radial-gradient(900px 560px at 0 0,var(--glow-a),transparent 62%),radial-gradient(800px 600px at 100% 45%,var(--glow-b),transparent 60%),var(--bg)!important;color:var(--ink)!important}
+html[class*="yos-theme-"] .hero,html[class*="yos-theme-"] main>section{color:var(--ink)!important}
+html[class*="yos-theme-"] :is(h1,h2,h3,h4,.ep-t){color:var(--heading)!important;letter-spacing:-.02em}
+html[class*="yos-theme-"] :is(p,.muted,.small,.cozy,.best){color:var(--muted)}
+html[class*="yos-theme-"] :is(.section-kicker,.hero-kicker,.yos-gate-kicker){color:var(--kicker)!important}
+html[class*="yos-theme-"] .hero h1 .hl{color:var(--mark)!important;border-bottom-color:var(--line);font-style:italic}
+html[class*="yos-theme-"] :focus-visible{outline-color:var(--mark)}
+html[class*="yos-theme-"] ::selection{background:var(--soft);color:var(--soft-ink)}
+html[class*="yos-theme-"] .wm{color:var(--mark);opacity:.09}
+html[class*="yos-theme-"] .sig{color:var(--mark);opacity:1}
+/* a fine divider with a small heart between sections */
+html[class*="yos-theme-"] main>section:not(.hero)::before{content:"\2661\FE0E";display:block;margin:0 0 26px;text-align:center;font-size:15px;line-height:1;color:var(--mark);background:linear-gradient(var(--line),var(--line)) left/calc(50% - 20px) 1px no-repeat,linear-gradient(var(--line),var(--line)) right/calc(50% - 20px) 1px no-repeat}
+html[class*="yos-theme-"] .closing{border-top:0}
+
+/* navigation */
+html[class*="yos-theme-"] .new-nav{background:var(--nav);border-bottom-color:var(--line)}
+html[class*="yos-theme-"] .new-nav a{color:var(--muted);transition:background .2s,color .2s}
+html[class*="yos-theme-"] .new-nav a:hover{background:var(--soft);color:var(--soft-ink)}
+
+/* cards and panels */
+html[class*="yos-theme-"] :is(.sticker,.track,.private-panel,.shared-playlist,.gs-panel,.yos-gate-card){background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink);box-shadow:var(--shadow)!important}
+html[class*="yos-theme-"] :is(.gs-code-card,.gs-private-card,.gs-clue-editor,.gs-owner-setup,.gs-session-head,.gs-answer-row,.gs-song-clue,.gs-notice,.builder){background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+html[class*="yos-theme-"] :is(.gs-account-row,.gs-quiz-panel,.gs-answers-section){border-color:var(--line)}
+
+/* buttons */
+html[class*="yos-theme-"] :is(.btn,#yos-gate-form button){background:var(--accent)!important;color:var(--on-accent)!important;transition:transform .18s,box-shadow .18s,filter .18s}
+html[class*="yos-theme-"] :is(.btn,#yos-gate-form button):hover{transform:translateY(-2px);box-shadow:var(--lift);filter:brightness(1.05)}
+html[class*="yos-theme-"] :is(.btn.alt,.private-tabs button,.gs-small-btn,.gs-player-select button,.track-play){background:var(--soft)!important;color:var(--soft-ink)!important;border:1px solid var(--line)!important}
+html[class*="yos-theme-"] :is(.gs-player-select button.selected,.tracks li.active .track-play){background:var(--accent)!important;color:var(--on-accent)!important;border-color:var(--accent)!important}
+
+/* forms */
+html[class*="yos-theme-"] :is(input:not([type=range]):not([type=checkbox]),textarea,select){background:var(--field)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+html[class*="yos-theme-"] ::placeholder{color:var(--muted);opacity:.75}
+html[class*="yos-theme-"] input:is([type=range],[type=checkbox]){accent-color:var(--mark)}
+html[class*="yos-theme-"] :is(label,.gs-player-select>span){color:var(--muted)}
+
+/* hero cat */
+html[class*="yos-theme-"] .bubble{background:var(--surface);color:var(--ink);border-color:var(--line);border-radius:18px;box-shadow:var(--shadow)}
+html[class*="yos-theme-"] .bubble::before{background:var(--surface);border-color:var(--line)}
+
+/* games */
+html[class*="yos-theme-"] .stat{background:var(--soft);color:var(--soft-ink);border-color:var(--line);border-radius:999px}
+html[class*="yos-theme-"] .face{border-color:var(--panel-line);border-radius:14px}
+html[class*="yos-theme-"] .face.back{background:var(--panel);color:var(--panel-muted)}
+html[class*="yos-theme-"] .face.front{background:var(--surface-2);color:var(--ink)}
+html[class*="yos-theme-"] .card.done .face.front{background:var(--soft)}
+html[class*="yos-theme-"] :is(.win,.gift-note){background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:16px}
+html[class*="yos-theme-"] .light{background:var(--panel);border-color:var(--panel-line)}
+html[class*="yos-theme-"] .light.on{background:#d0485a;box-shadow:0 0 15px #d0485a88}
+html[class*="yos-theme-"] .gift{filter:none}
+
+/* playlist and player */
+html[class*="yos-theme-"] :is(.player-panel,.tracks){background:var(--panel);color:var(--on-panel);border:1px solid var(--panel-line)}
+html[class*="yos-theme-"] .tracks{border-radius:18px}
+html[class*="yos-theme-"] .tracks li{border-bottom-color:var(--panel-line)}
+html[class*="yos-theme-"] :is(.tr-t,.player-meta strong,.player-controls button){color:var(--on-panel)}
+html[class*="yos-theme-"] :is(.tr-n,.tr-a,.player-progress,.volume-control,.player-meta span:last-child){color:var(--panel-muted)}
+html[class*="yos-theme-"] .player-panel .player-eyebrow,html[class*="yos-theme-"] .tracks li.active .tr-t{color:var(--heart-3)}
+html[class*="yos-theme-"] :is(.player-art,.player-main){background:var(--soft);color:var(--soft-ink)}
+
+/* private space and gallery */
+html[class*="yos-theme-"] .private-photo-list img{border-color:var(--soft);box-shadow:var(--shadow)}
+
+/* shared notes and game session */
+html[class*="yos-theme-"] :is(.gs-private-card-head strong,.gs-game-card strong,.gs-answer-row strong,.gs-code-card strong,.gs-session-head strong){color:var(--heading)}
+html[class*="yos-theme-"] :is(.gs-private-card p,.gs-private-card-head small,.gs-private-shared-label,.gs-game-card small,.gs-answer-row span,.gs-quiz-head){color:var(--muted)}
+html[class*="yos-theme-"] :is(.gs-status,.gs-private-warning,.yos-gate-status){color:var(--mark)!important}
+html[class*="yos-theme-"] :is(.gs-game-card,.gs-answer-option){background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+html[class*="yos-theme-"] :is(.gs-game-card,.gs-answer-option):hover{border-color:var(--mark);box-shadow:var(--shadow)}
+html[class*="yos-theme-"] .gs-answer-option.selected{background:var(--soft);color:var(--soft-ink);border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark)}
+html[class*="yos-theme-"] .gs-question{color:var(--heading)!important}
+html[class*="yos-theme-"] .gs-progress{background:var(--soft)}
+html[class*="yos-theme-"] .gs-progress span{background:var(--accent)}
+
+/* access gate */
+html[class*="yos-theme-"] #yos-access-gate{background:radial-gradient(circle at 50% 18%,var(--glow-a),transparent 62%),var(--bg);color:var(--ink)}
+html[class*="yos-theme-"] .yos-gate-mark{background:var(--soft);color:var(--mark)}
+html[class*="yos-theme-"] .yos-gate-card>p:not(.yos-gate-kicker){color:var(--muted)}
+html[class*="yos-theme-"] .yos-gate-card>p.yos-gate-status{color:var(--mark)!important}
+
+@media(prefers-reduced-motion:reduce){html[class*="yos-theme-"] :is(.btn,#yos-gate-form button){transition:none!important}}
+
+/* the private gallery file picker stays inside its card on small screens */
+html[class*="yos-theme-"] #private-photo{display:block;width:100%;min-width:0;max-width:100%;padding:10px;border-radius:14px}
