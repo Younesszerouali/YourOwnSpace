@@ -10,6 +10,17 @@
 <link rel="stylesheet" href="newyear.css">
 <link rel="stylesheet" href="theme.css">
 <script src="theme.js"></script>
+<script>
+/* the date activity: visible on 1 January 2027 only (visitor's own time) */
+(function(){
+ var from=new Date(2027,0,1).getTime(),to=new Date(2027,0,2).getTime(),test=/[?&]newyear=/.test(location.search);
+ function check(){
+  var t=window.YOS_NOW?window.YOS_NOW():Date.now();
+  [].forEach.call(document.querySelectorAll('.yos-date'),function(a){a.hidden=t<from||t>=to;if(test)a.href='date.html?preview'});
+ }
+ document.addEventListener('DOMContentLoaded',check);setInterval(check,500);
+})();
+</script>
 </head>
 <body class="yos-locked">
 <div id="yos-access-gate" role="dialog" aria-modal="true" aria-labelledby="yos-gate-title">
@@ -27,7 +38,7 @@
  </div>
 </div>
 <main id="home">
-<nav class="new-nav" aria-label="Main navigation"><a href="#home">HOME</a><a href="#playlist">MY PLAYLIST</a><a href="#private-space">PRIVATE SPACE</a><a href="#gallery">GALLERY</a><a href="#private-cloud">SHARED NOTES</a><a href="#game-session">GAME SESSION</a></nav>
+<nav class="new-nav" aria-label="Main navigation"><a href="#home">HOME</a><a href="#playlist">MY PLAYLIST</a><a href="#private-space">PRIVATE SPACE</a><a href="#gallery">GALLERY</a><a href="#private-cloud">SHARED NOTES</a><a href="#game-session">GAME SESSION</a><a class="yos-date" href="date.html" hidden>OUR DATE</a></nav>
 
 <section class="hero">
  <div class="wm" aria-hidden="true">For Raouaa</div><div class="hero-kicker">A SMALL PLACE ON THE INTERNET · MADE WITH CARE</div>
@@ -45,6 +56,7 @@
   </svg><div class="bubble" id="bubble" role="status" aria-live="polite">Miaw! 3ndek chi 7aja?</div>
  </div>
  <h1>DeRt lik chi <span class="hl">7aja sghiRa</span>.</h1><p class="cozy">mR7ba biik ✨</p>
+<p><a class="btn yos-date" href="date.html" hidden>OUR LITTLE DATE ❤️</a></p>
 <p>Lmhm ana bghit nkhRjo chwiya mn l'oRdinaiRe o saybtlik safe space li momkin momkin la kayn games li bnisssba lia kanchof fihom Raouaa tous simplement o otheR things</p>
 </section>
 <section id="game" aria-labelledby="game-h"><div class="section-kicker">01 · A LITTLE GAME</div><h2 id="game-h">find the Right match</h2><p class="muted">kol caRd 3ndha double dialha.</p>
